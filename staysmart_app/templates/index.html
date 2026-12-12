@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StaySmart | Hotel Booking Intelligence</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="/" class="logo">stay<span>smart.</span></a>
+
+        <nav>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="/login" class="btn-primary">Sign in ↗</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero section -->
+        <section class="hero" id="about">
+
+            <div class="hero-content">
+                <span class="eyebrow">
+                    Intelligent hotel management
+                </span>
+
+                <h1>
+                    Better insights.<br>
+                    Smarter <em>stays.</em>
+                </h1>
+
+                <p>
+                    Anticipate cancellations, understand booking
+                    patterns and make more informed decisions
+                    with machine learning.
+                </p>
+
+                <a href="/login" class="btn-primary">
+                    Explore StaySmart →
+                </a>
+
+                <span class="hero-note">
+                    Data-driven decisions for modern hospitality.
+                </span>
+            </div>
+
+            <!-- Dashboard preview -->
+            <div class="dashboard-preview">
+
+                <div class="preview-header">
+                    <span>BOOKING INTELLIGENCE</span>
+                    <span class="model-status">● Model active</span>
+                </div>
+
+                <div class="preview-card">
+                    <span class="preview-label">
+                        CANCELLATION ASSESSMENT
+                    </span>
+
+                    <div class="assessment-preview">
+
+                        <div class="risk-ring">
+                            <div class="risk-ring-inner">
+                                <strong>72%</strong>
+                            </div>
+                        </div>
+
+                        <div class="assessment-info">
+                            <h3>Cancellation risk</h3>
+                            <p>City Hotel · July</p>
+                            <span>Attention recommended</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="preview-grid">
+
+                    <div class="preview-card">
+                        <span class="preview-label">ACCURACY</span>
+                        <strong class="preview-number">78%</strong>
+                        <span class="preview-description">
+                            Test performance
+                        </span>
+                    </div>
+
+                    <div class="preview-card">
+                        <span class="preview-label">SEGMENTS</span>
+                        <strong class="preview-number">04</strong>
+                        <span class="preview-description">
+                            Booking profiles
+                        </span>
+                    </div>
+
+                </div>
+
+                <span class="preview-caption">
+                    Illustrative dashboard preview
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- Project statistics -->
+        <section class="statistics">
+
+            <div class="stat">
+                <strong>119k+</strong>
+                <span>Historical bookings</span>
+            </div>
+
+            <div class="stat">
+                <strong>79.28%</strong>
+                <span>Recall on test data</span>
+            </div>
+
+            <div class="stat">
+                <strong>4</strong>
+                <span>Booking segments</span>
+            </div>
+
+        </section>
+
+        <!-- Application features -->
+        <section class="features" id="features">
+
+            <span class="eyebrow">Built for better decisions</span>
+            <h2>Understand every booking.</h2>
+
+            <div class="feature-grid">
+
+                <article class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="chart-no-axes-combined"></i>
+                    </div>
+
+                    <h3>Risk assessment</h3>
+
+                    <p>
+                        Identify bookings with elevated
+                        cancellation risk before arrival.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="files"></i>
+                    </div>
+
+                    <h3>Batch analysis</h3>
+
+                    <p>
+                        Assess multiple reservations simultaneously
+                        and prioritize follow-ups.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="brain-circuit"></i>
+                    </div>
+
+                    <h3>Model insights</h3>
+
+                    <p>
+                        Explore model performance and discover
+                        patterns in booking behavior.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div>
+            <a href="/" class="logo">stay<span>smart.</span></a>
+
+            <p>Hospitality meets machine learning.</p>
+        </div>
+
+        <span>© 2026 StaySmart</span>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <script>
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
+
+</body>
+</html>
