@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | StaySmart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar navigation -->
+        <aside class="sidebar">
+
+            <a href="/" class="logo">
+                stay<span>smart.</span>
+            </a>
+
+            <span class="sidebar-label">Workspace</span>
+
+            <nav class="sidebar-nav">
+
+                <button class="nav-item active" data-view="overview">
+                    <i data-lucide="layout-dashboard"></i>
+                    Overview
+                </button>
+
+                <button class="nav-item" data-view="risk">
+                    <i data-lucide="chart-no-axes-combined"></i>
+                    Risk assessment
+                </button>
+
+                <button class="nav-item" data-view="batch">
+                    <i data-lucide="files"></i>
+                    Batch analysis
+                </button>
+
+                <button class="nav-item" data-view="insights">
+                    <i data-lucide="brain-circuit"></i>
+                    Model insights
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="user-profile">
+                    <div class="user-avatar">A</div>
+
+                    <div>
+                        <strong>Admin</strong>
+                        <span>Hotel workspace</span>
+                    </div>
+                </div>
+
+                <button id="logout-button" class="nav-item">
+                    <i data-lucide="log-out"></i>
+                    Sign out
+                </button>
+
+            </div>
+
+        </aside>
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <span id="breadcrumb">Workspace / Overview</span>
+                <span id="api-status">Checking API...</span>
+            </header>
+
+            <!-- Overview -->
+            <section id="overview" class="dashboard-view active">
+
+                <span class="eyebrow">Booking intelligence</span>
+
+                <h1>Welcome back.</h1>
+
+                <p class="dashboard-description">
+                    Your booking intelligence at a glance.
+                </p>
+
+                <div class="metric-grid">
+
+                    <article class="metric-card">
+                        <span>Model accuracy</span>
+                        <strong id="metric-accuracy">—</strong>
+                        <small>Test performance</small>
+                    </article>
+
+                    <article class="metric-card">
+                        <span>Cancellation recall</span>
+                        <strong id="metric-recall">—</strong>
+                        <small>Actual cancellations detected</small>
+                    </article>
+
+                    <article class="metric-card">
+                        <span>Booking segments</span>
+                        <strong>04</strong>
+                        <small>Identified through clustering</small>
+                    </article>
+
+                    <article class="metric-card">
+                        <span>Decision threshold</span>
+                        <strong id="metric-threshold">—</strong>
+                        <small>Cancellation risk flag</small>
+                    </article>
+
+                </div>
+
+                <div class="dashboard-panel">
+
+                    <h3>Booking segment insights</h3>
+
+                    <p class="panel-description">
+                        Historical cancellation rates
+                    </p>
+
+                    <div id="segment-chart"></div>
+
+                </div>
+
+                <div class="dashboard-cta">
+
+                    <div>
+                        <h3>Ready to analyze a booking?</h3>
+                        <p>
+                            Assess cancellation risk using
+                            the StaySmart prediction engine.
+                        </p>
+                    </div>
+
+                    <button class="btn-primary" data-view="risk">
+                        New assessment →
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- Risk assessment -->
+            <section id="risk" class="dashboard-view">
+
+                <span class="eyebrow">Prediction engine</span>
+                <h1>Risk assessment.</h1>
+
+                <p class="dashboard-description">
+                    Analyze a reservation and identify potential cancellation risk.
+                </p>
+
+                <div class="assessment-layout">
+
+                    <form id="prediction-form" class="dashboard-panel">
+
+                        <h3>Booking details</h3>
+
+                        <p class="panel-description">
+                            Enter the reservation information below.
+                        </p>
+
+                        <div class="booking-form-grid">
+
+                            <div class="form-group">
+                                <label for="hotel">Hotel type</label>
+                                <select id="hotel" name="hotel" required></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="arrival_date_month">Arrival month</label>
+                                <select id="arrival_date_month" name="arrival_date_month" required></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="lead_time">Lead time (days)</label>
+                                <input type="number" id="lead_time" name="lead_time" min="0" value="120" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reserved_room_type">Reserved room type</label>
+                                <select id="reserved_room_type" name="reserved_room_type" required></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="stays_in_week_nights">Week nights</label>
+                                <input type="number" id="stays_in_week_nights"
+                                       name="stays_in_week_nights"
+                                       min="0" value="5" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="stays_in_weekend_nights">Weekend nights</label>
+                                <input type="number" id="stays_in_weekend_nights"
+                                       name="stays_in_weekend_nights"
+                                       min="0" value="2" required>
+                            </div>
+
+                        </div>
+
+                        <div class="form-divider"></div>
+
+                        <h3>Guest information</h3>
+
+                        <div class="booking-form-grid guest-grid">
+
+                            <div class="form-group">
+                                <label for="adults">Adults</label>
+                                <input type="number" id="adults" name="adults" min="0" value="2" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="children">Children</label>
+                                <input type="number" id="children" name="children" min="0" value="0" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="babies">Babies</label>
+                                <input type="number" id="babies" name="babies" min="0" value="0" required>
+                            </div>
+
+                        </div>
+
+                        <div class="form-divider"></div>
+
+                        <h3>Booking history & preferences</h3>
+
+                        <div class="booking-form-grid">
+
+                            <div class="form-group">
+                                <label for="meal">Meal plan</label>
+                                <select id="meal" name="meal" required></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="market_segment">Market segment</label>
+                                <select id="market_segment" name="market_segment" required></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="distribution_channel">
+                                    Distribution channel
+                                </label>
+
+                                <select id="distribution_channel" name="distribution_channel" required></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="customer_type">Customer type</label>
+                                <select id="customer_type" name="customer_type" required></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="previous_cancellations">
+                                    Previous cancellations
+                                </label>
+
+                                <input type="number" id="previous_cancellations"
+                                       name="previous_cancellations"
+                                       min="0" value="0" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="previous_bookings_not_canceled">
+                                    Previous completed bookings
+                                </label>
+
+                                <input type="number"
+                                       id="previous_bookings_not_canceled"
+                                       name="previous_bookings_not_canceled"
+                                       min="0" value="0" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="is_repeated_guest">Returning guest</label>
+
+                                <select id="is_repeated_guest" name="is_repeated_guest">
+                                    <option value="0">No</option>
+                                    <option value="1">Yes</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <p id="prediction-error" class="login-error" role="alert"></p>
+
+                        <button type="submit" class="btn-primary analyze-button">
+                            Analyze booking →
+                        </button>
+
+                    </form>
+
+                    <div class="dashboard-panel prediction-panel">
+
+                        <h3>Cancellation assessment</h3>
+
+                        <p class="panel-description">
+                            Estimated cancellation probability
+                        </p>
+
+                        <div id="prediction-ring" class="prediction-ring">
+                            <div class="prediction-ring-inner">
+                                <strong id="prediction-probability">—</strong>
+                                <span>Cancellation risk</span>
+                            </div>
+                        </div>
+
+                        <h4 id="prediction-status">
+                            Awaiting assessment
+                        </h4>
+
+                        <p id="prediction-threshold">
+                            Submit a booking to get started.
+                        </p>
+
+                        <div class="form-divider"></div>
+
+                        <p id="prediction-recommendation">
+                            The prediction engine will analyze the booking
+                            using the trained machine learning model.
+                        </p>
+
+                        <span class="prediction-disclaimer">
+                            Predictions are estimates and should be used
+                            as decision support.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Batch analysis -->
+            <section id="batch" class="dashboard-view">
+
+                <span class="eyebrow">Multiple bookings</span>
+
+                <h1>Batch analysis.</h1>
+
+                <p class="dashboard-description">
+                    Analyze multiple reservations and identify
+                    bookings that may require attention.
+                </p>
+
+                <div class="dashboard-panel">
+
+                    <h3>Upload reservations</h3>
+
+                    <p class="panel-description">
+                        Upload a CSV file containing your booking information.
+                    </p>
+
+                    <div class="upload-area">
+
+                        <i data-lucide="file-up"></i>
+
+                        <h4>Select a CSV file</h4>
+
+                        <p>Up to 1,000 bookings per file</p>
+
+                        <label for="batch-file" class="btn-primary">
+                            Browse files
+                        </label>
+
+                        <input type="file" id="batch-file" accept=".csv" hidden>
+
+                        <span id="batch-file-name">
+                            No file selected
+                        </span>
+
+                    </div>
+
+                    <p id="batch-error" class="login-error" role="alert"></p>
+
+                    <div class="batch-actions">
+                        <button id="analyze-batch" class="btn-primary" disabled>
+                            Analyze bookings →
+                        </button>
+                    </div>
+                </div>
+
+                <div id="batch-results" hidden>
+
+                    <div class="metric-grid batch-metrics">
+
+                        <article class="metric-card">
+                            <span>Total bookings</span>
+                            <strong id="batch-total">—</strong>
+                            <small>Analyzed reservations</small>
+                        </article>
+
+                        <article class="metric-card">
+                            <span>Flagged bookings</span>
+                            <strong id="batch-flagged">—</strong>
+                            <small>At or above decision threshold</small>
+                        </article>
+
+                        <article class="metric-card">
+                            <span>Average risk</span>
+                            <strong id="batch-average">—</strong>
+                            <small>Estimated cancellation probability</small>
+                        </article>
+
+                    </div>
+
+                    <div class="dashboard-panel">
+
+                        <div class="batch-results-header">
+
+                            <div>
+                                <h3>Analysis results</h3>
+
+                                <p class="panel-description">
+                                    Reservations ranked by cancellation risk.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="table-container">
+
+                            <table class="results-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Booking</th>
+                                        <th>Hotel</th>
+                                        <th>Lead time</th>
+                                        <th>Arrival month</th>
+                                        <th>Cancellation risk</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="batch-table-body"></tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Model insights -->
+            <section id="insights" class="dashboard-view">
+
+                <span class="eyebrow">Machine learning</span>
+                <h1>Model insights.</h1>
+
+                <p class="dashboard-description">
+                    Understand the intelligence behind every prediction.
+                </p>
+
+                <div class="model-banner">
+
+                    <div class="model-banner-header">
+                        <span>Active prediction model</span>
+                        <span id="model-version">—</span>
+                    </div>
+
+                    <h2 id="model-name">—</h2>
+
+                    <p>Binary classification · Hotel booking cancellations</p>
+
+                    <div class="model-banner-stats">
+
+                        <div>
+                            <strong id="model-features">—</strong>
+                            <span>Features</span>
+                        </div>
+
+                        <div>
+                            <strong id="model-estimators">—</strong>
+                            <span>Estimators</span>
+                        </div>
+
+                        <div>
+                            <strong id="model-threshold">—</strong>
+                            <span>Decision threshold</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="metric-grid">
+
+                    <article class="metric-card">
+                        <span>Accuracy</span>
+                        <strong id="insight-accuracy">—</strong>
+                        <small>Correct predictions</small>
+                    </article>
+
+                    <article class="metric-card">
+                        <span>Precision</span>
+                        <strong id="insight-precision">—</strong>
+                        <small>Correct positive predictions</small>
+                    </article>
+
+                    <article class="metric-card">
+                        <span>Recall</span>
+                        <strong id="insight-recall">—</strong>
+                        <small>Actual cancellations detected</small>
+                    </article>
+
+                    <article class="metric-card">
+                        <span>F1-score</span>
+                        <strong id="insight-f1">—</strong>
+                        <small>Balance of precision and recall</small>
+                    </article>
+
+                </div>
+
+                <div class="dashboard-panel">
+
+                    <h3>Model comparison</h3>
+
+                    <p class="panel-description">
+                        Initial model evaluation · Cross-validation F1-score
+                    </p>
+
+                    <div id="model-comparison-chart"></div>
+
+                    <p class="insight-note">
+                        Initial comparison before hyperparameter tuning,
+                        feature removal and threshold optimization.
+                    </p>
+
+                </div>
+
+                <div class="insight-grid">
+
+                    <div class="dashboard-panel">
+
+                        <h3>
+                            <i data-lucide="settings-2"></i>
+                            Model configuration
+                        </h3>
+
+                        <div class="config-row">
+                            <span>n_estimators</span>
+                            <strong id="config-estimators">—</strong>
+                        </div>
+
+                        <div class="config-row">
+                            <span>min_samples_leaf</span>
+                            <strong id="config-min-leaf">—</strong>
+                        </div>
+
+                        <div class="config-row">
+                            <span>random_state</span>
+                            <strong id="config-random-state">—</strong>
+                        </div>
+
+                        <div class="config-row">
+                            <span>Train / test split</span>
+                            <strong>80 / 20</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="dashboard-panel">
+
+                        <h3>
+                            <i data-lucide="shield-check"></i>
+                            Methodology
+                        </h3>
+
+                        <div class="methodology-list">
+
+                            <span>
+                                <i data-lucide="check-circle"></i>
+                                Stratified train/test split
+                            </span>
+
+                            <span>
+                                <i data-lucide="check-circle"></i>
+                                5-fold cross-validation
+                            </span>
+
+                            <span>
+                                <i data-lucide="check-circle"></i>
+                                Preprocessing pipeline
+                            </span>
+
+                            <span>
+                                <i data-lucide="check-circle"></i>
+                                Hyperparameter tuning
+                            </span>
+
+                            <span>
+                                <i data-lucide="check-circle"></i>
+                                Threshold optimization
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <script>
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>
