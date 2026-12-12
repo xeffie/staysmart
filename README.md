@@ -220,9 +220,6 @@ StaySmart/
 │           ├── login.js
 │           └── dashboard.js
 │
-├── docs/
-│   └── architecture.svg
-│
 ├── requirements.txt
 ├── pixi.toml
 ├── pixi.lock
